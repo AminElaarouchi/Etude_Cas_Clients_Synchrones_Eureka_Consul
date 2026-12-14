@@ -1,0 +1,41 @@
+server:
+  port: 8089
+spring:
+  application:
+    name: service-voiture
+  profiles:
+    default: eureka
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+cars:
+  delay-ms: ${CAR_DELAY_MS:0}
+---
+spring:
+  config:
+    activate:
+      on-profile: eureka
+  cloud:
+    consul:
+      enabled: false
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+---
+spring:
+  config:
+    activate:
+      on-profile: consul
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: 8500
+      discovery:
+        service-name: service-voiture
+        health-check-path: /actuator/health
+eureka:
+  client:
+    enabled: false
